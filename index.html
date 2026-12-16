@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom Craft | Printable Teacher Resources</title>
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --primary: #2b6cb0;
+      --primary-hover: #2c5282;
+      --accent: #f6ad55;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+      --border: #e2e8f0;
+      --badge-free: #38a169;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 1.25rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 4rem 5% 3rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #1a202c;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Filter Bar */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 5% 4rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Resource Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-cover {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #ebf8ff, #bee3f8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+      position: relative;
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #1a202c;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge.free {
+      background: var(--badge-free);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .grade-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #1a202c;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #1a202c;
+    }
+
+    .buy-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .buy-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* About & Footer */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-top: 3.5rem;
+      text-align: center;
+    }
+
+    .about-box h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .about-box p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo">Classroom Craft</a>
+    <nav>
+      <a href="#resources">Resources</a>
+      <a href="#freebies">Freebies</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>No-Prep Printable Resources That Save You Hours</h1>
+    <p>Engaging worksheets, interactive classroom activities, and ready-to-print lesson packs created by educators for busy classrooms.</p>
+    <a href="#resources" class="btn">Browse All Resources</a>
+  </section>
+
+  <!-- Storefront Section -->
+  <main class="container" id="resources">
+    <!-- Category Filter Buttons -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterItems('all', this)">All Resources</button>
+      <button class="filter-btn" onclick="filterItems('math', this)">Math</button>
+      <button class="filter-btn" onclick="filterItems('literacy', this)">Literacy</button>
+      <button class="filter-btn" id="freebies" onclick="filterItems('free', this)">Freebies</button>
+    </div>
+
+    <!-- Product Cards Grid -->
+    <div class="grid" id="product-grid">
+
+      <!-- Product 1 -->
+      <article class="card" data-category="math">
+        <div class="card-cover">
+          <span class="badge">Bestseller</span>
+          <!-- Replace this text with <img src="cover1.jpg" alt="Fraction Task Cards"> once you upload images -->
+          <span>Cover Image Placeholder<br>(1:1 Square)</span>
+        </div>
+        <div class="card-body">
+          <div class="grade-tag">Grades 3–5 • Math</div>
+          <h3 class="card-title">Fraction Mastery Task Cards & Worksheets</h3>
+          <p class="card-desc">32 printable task cards, student recording sheets, and complete answer keys for comparing and simplifying fractions.</p>
+          <div class="card-footer">
+            <span class="price">R65</span>
+            <!-- Paste your Payhip or Gumroad product link inside href="" below -->
+            <a href="#your-checkout-link-1" class="buy-btn">Buy Now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="card" data-category="literacy">
+        <div class="card-cover">
+          <span>Cover Image Placeholder<br>(1:1 Square)</span>
+        </div>
+        <div class="card-body">
+          <div class="grade-tag">Grades 4–6 • Literacy</div>
+          <h3 class="card-title">Reading Comprehension Passage Pack</h3>
+          <p class="card-desc">10 high-interest fiction and non-fiction passages with text-dependent questions and vocabulary builders.</p>
+          <div class="card-footer">
+            <span class="price">R80</span>
+            <a href="#your-checkout-link-2" class="buy-btn">Buy Now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 3 (Freebie) -->
+      <article class="card" data-category="free">
+        <div class="card-cover">
+          <span class="badge free">Free Download</span>
+          <span>Cover Image Placeholder<br>(1:1 Square)</span>
+        </div>
+        <div class="card-body">
+          <div class="grade-tag">All Grades • Classroom Decor</div>
+          <h3 class="card-title">Printable Morning Check-In & Goals Poster</h3>
+          <p class="card-desc">A clean, calming classroom starter pack to help students settle in and set daily learning goals.</p>
+          <div class="card-footer">
+            <span class="price">Free</span>
+            <a href="#your-freebie-link" class="buy-btn">Download</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- About Section -->
+    <section class="about-box" id="about">
+      <h2>About the Creator</h2>
+      <p>Welcome! Every resource in this shop is designed to be clear, practical, and ready to print with zero extra prep—so you can spend less time formatting worksheets and more time teaching.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Classroom Craft. All rights reserved. Single classroom use only.</p>
+  </footer>
+
+  <!-- Simple JavaScript for Category Filtering -->
+  <script>
+    function filterItems(category, clickedBtn) {
+      // Update active button styling
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      // Show/hide cards based on category
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
